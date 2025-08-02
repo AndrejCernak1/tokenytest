@@ -13,7 +13,7 @@ export default function Home() {
     const id = crypto.randomUUID().slice(0, 6);
     setYourId(id);
 
-    socketRef.current = new WebSocket('ws://localhost:3001'); // ⚠️ neskôr zmeníš na Railway URL
+    socketRef.current = new WebSocket('wss://tokenytest.onrender.com');
 
     socketRef.current.onopen = () => {
       socketRef.current?.send(JSON.stringify({ type: 'register', id }));
